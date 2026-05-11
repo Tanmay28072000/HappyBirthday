@@ -1,5 +1,5 @@
 // ── Typing effect ──────────────────────────────────
-const greetingText = "Hey You Know What! You're the most adorable human I've ever met! 💖";
+const greetingText = "Hey, you know what? You’re the most precious human I’ve ever met.! 💖";
 const greetingEl   = document.querySelector('.greeting');
 let charIndex = 0;
 

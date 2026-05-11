@@ -4,14 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="description" content="Why you're so special 💖">
-    <title>Why You're My Best Friend! 💖</title>
+    <title>Happy 25th Birthday Mana! 💖</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <link rel="stylesheet" href="./cause.css">
+    <style>
+        .music-btn {
+            position: fixed;
+            bottom: 1.4rem;
+            right: 1.4rem;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(255,255,255,0.8);
+            box-shadow: 0 4px 16px rgba(255,105,180,0.3);
+            font-size: 1.35rem;
+            cursor: pointer;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+        .music-btn:active { transform: scale(0.9); }
+    </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>Happy Birthday Mana 💖</h1>
+        <h1>Happy 25th Birthday Mana 💖</h1>
         <div id="reasons-container"></div>
         <button class="shuffle-button" id="shuffle-btn">Tap Here... 💕</button>
         <div class="reason-counter"></div>
@@ -24,6 +47,39 @@
         </div>
     </div>
 
+    <audio id="bg-music" src="./instrument.mpeg" loop preload="auto"></audio>
+    <button class="music-btn" id="music-toggle" title="Toggle music">🎵</button>
+
     <script src="cause.js"></script>
+    <script>
+        const audio = document.getElementById('bg-music');
+        const btn   = document.getElementById('music-toggle');
+        let started = false;
+
+        function tryPlay() {
+            if (!started) {
+                audio.volume = 0.55;
+                audio.play().catch(() => {});
+                started = true;
+            }
+        }
+
+        // Autoplay attempt on page load
+        window.addEventListener('load', () => { audio.play().then(() => { started = true; }).catch(() => {}); });
+        document.addEventListener('click', tryPlay, { once: true });
+        document.addEventListener('touchstart', tryPlay, { once: true });
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            tryPlay();
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = '🎵';
+            } else {
+                audio.pause();
+                btn.textContent = '🔇';
+            }
+        });
+    </script>
 </body>
 </html>

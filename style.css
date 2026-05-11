@@ -61,7 +61,7 @@ body {
 /* ── Heading ── */
 h1 {
     font-family: 'Pacifico', cursive;
-    font-size: clamp(1.8rem, 8vw, 2.8rem);
+    font-size: clamp(1.4rem, 6vw, 2rem);
     color: #e91e8c;
     text-shadow: 0 2px 12px rgba(255, 105, 180, 0.4);
     margin-bottom: 1.2rem;

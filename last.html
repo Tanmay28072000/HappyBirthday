@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="description" content="Our Beautiful Memories ✨">
-    <title>Our Beautiful Memories ✨</title>
+    <title>Happy 25th Birthday Mana ✨</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700&display=swap');
 
@@ -241,6 +241,29 @@
             background: linear-gradient(#ff69b4, #da70d6);
             border-radius: 6px;
         }
+
+        /* ── Music toggle ── */
+        .music-btn {
+            position: fixed;
+            bottom: 1.4rem;
+            right: 1.4rem;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 16px rgba(255, 105, 180, 0.3);
+            font-size: 1.35rem;
+            cursor: pointer;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+        .music-btn:active { transform: scale(0.9); }
     </style>
 </head>
 
@@ -263,12 +286,12 @@
         <div class="memory-card">
             <img src="./d1.jpg" alt="Her Smile" class="memory-img" style="object-position: center 25%; transform: scale(1); transform-origin: center 30%;">
             <div class="memory-date">Her Smile Says It All</div>
-            <div class="memory-caption">You're truly one of the sweetest girls I know, and I feel lucky to have a sis like you. ❤️</div>
+            <div class="memory-caption">You’re truly one of the sweetest girls I know, and having you in my life means everything to me. ❤️</div>
         </div>
         <div class="memory-card">
             <img src="./d2.jpg" alt="Together Vibes" class="memory-img" style="object-position: center 50%;">
             <div class="memory-date">Together Vibes</div>
-            <div class="memory-caption">May your journey ahead be filled with happiness, success, and endless smiles. 😊💕</div>
+            <div class="memory-caption">Our journey together will be filled with love, happiness, success, and endless smiles for a lifetime 😊💕</div>
         </div>
         <div class="memory-card">
             <img src="./d3.jpg" alt="Pretty Soul" class="memory-img">
@@ -285,6 +308,42 @@
         <p>You deserve all the joy in the world — keep shining and spreading your beautiful energy. ✨</p>
         <a href="#" class="goodbye-btn">Until We Meet Again 💝</a>
     </section>
+
+    <audio id="bg-music" src="./bairan.mpeg" loop preload="auto"></audio>
+    <button class="music-btn" id="music-toggle" title="Toggle music">🎵</button>
+
+    <script>
+        const audio = document.getElementById('bg-music');
+        const btn   = document.getElementById('music-toggle');
+        let started = false;
+
+        function tryPlay() {
+            if (!started) {
+                audio.volume = 0.6;
+                audio.play().catch(() => {});
+                started = true;
+            }
+        }
+
+        // Autoplay attempt on load; fallback to first interaction
+        window.addEventListener('load', () => {
+            audio.play().then(() => { started = true; }).catch(() => {});
+        });
+        document.addEventListener('click',      tryPlay, { once: true });
+        document.addEventListener('touchstart', tryPlay, { once: true });
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            tryPlay();
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = '🎵';
+            } else {
+                audio.pause();
+                btn.textContent = '🔇';
+            }
+        });
+    </script>
 </body>
 
 </html>
